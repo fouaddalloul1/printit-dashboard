@@ -18,6 +18,11 @@ describe("formatPrice", () => {
     expect(result).toContain("150");
   });
 
+  it("uses explicit minor units instead of guessing by amount", () => {
+    expect(formatPrice(500, "SYP", "minor")).toBe(formatPrice("5.00"));
+    expect(formatPrice(1500)).toBe(formatPrice("1500.00"));
+  });
+
   it("handles null/undefined as zero", () => {
     expect(latinDigits(formatPrice(null))).toMatch(/0/);
     expect(latinDigits(formatPrice(undefined))).toMatch(/0/);

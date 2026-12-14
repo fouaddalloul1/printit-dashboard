@@ -1,7 +1,8 @@
 /** Format a decimal price string or number for display (SYP). */
 export function formatPrice(
   value: string | number | null | undefined,
-  currency = "SYP"
+  currency = "SYP",
+  unit: "major" | "minor" = "major"
 ): string {
   const locale =
     typeof document !== "undefined" && document.documentElement.lang === "en"
@@ -10,13 +11,13 @@ export function formatPrice(
 
   let num = 0;
   if (typeof value === "number") {
-    // Legacy minor-units (qirsh) from older mock data
-    num = value > 1000 && Number.isInteger(value) ? value / 100 : value;
+    num = value;
   } else if (typeof value === "string" && value.trim() !== "") {
     num = parseFloat(value);
   }
 
-  if (Number.isNaN(num)) num = 0;
+  if (!Number.isFinite(num)) num = 0;
+  if (unit === "minor") num /= 100;
 
   const formatted = num.toLocaleString(locale, {
     minimumFractionDigits: 0,

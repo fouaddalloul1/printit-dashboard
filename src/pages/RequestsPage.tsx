@@ -105,7 +105,7 @@ export function RequestsPage() {
                     <TableHead>{t('العنوان' )}</TableHead>
                     <TableHead>{t('النوع' )}</TableHead>
                     <TableHead>{t('الكمية' )}</TableHead>
-                    <TableHead>{t('المادة / اللون' )}</TableHead>
+                    <TableHead>{t("اسم العميل")}</TableHead>
                     <TableHead>{t('الحالة' )}</TableHead>
                     <TableHead>{t('التاريخ' )}</TableHead>
                     <TableHead></TableHead>
@@ -124,11 +124,7 @@ export function RequestsPage() {
                       <TableCell className="font-medium">{r.title}</TableCell>
                       <TableCell>{r.type}</TableCell>
                       <TableCell>{r.quantity}</TableCell>
-                      <TableCell>
-                        {[r.preferredMaterial, r.preferredColor]
-                          .filter(Boolean)
-                          .join(" / ") || "—"}
-                      </TableCell>
+                      <TableCell title={r.customerId}>{r.customer?.fullName?.trim() || t("غير متاح")}</TableCell>
                       <TableCell>
                         <Badge variant="secondary">
                           {t(REQUEST_STATUS_AR[r.status] ?? r.status)}

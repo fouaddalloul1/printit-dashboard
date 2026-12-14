@@ -15,7 +15,8 @@ export function useAdvanceOrder(id: string | undefined) {
   return useMutation({
     mutationFn: (body: Parameters<typeof advanceOrder>[1]) =>
       advanceOrder(id!, body),
-    onSuccess: async () => {
+    onSuccess: async (order) => {
+      qc.setQueryData(queryKeys.order(id ?? ""), order);
       await Promise.all([
         qc.invalidateQueries({ queryKey: queryKeys.order(id ?? "") }),
         qc.invalidateQueries({ queryKey: queryKeys.ordersAll }),

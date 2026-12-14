@@ -1,3 +1,4 @@
+import { CustomerSummaryCell } from "@/components/customer-account";
 import { useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
@@ -94,14 +95,6 @@ export function OrdersPage() {
           </div>
         )}
 
-        {data?.unsupported && (
-          <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-300">
-            {t(
-              "الـ Backend الحالي لا يوفّر نقطة /admin/orders، لذلك لا يمكن عرض كل طلبات المتجر من لوحة التحكم. بقية الأقسام تعمل بشكل طبيعي."
-            )}
-          </p>
-        )}
-
         {data && (
           <>
             <div className="rounded-lg border">
@@ -109,6 +102,7 @@ export function OrdersPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>{t("المعرف")}</TableHead>
+                    <TableHead>{t("حساب العميل")}</TableHead>
                     <TableHead>{t("المصدر")}</TableHead>
                     <TableHead>{t("الحالة")}</TableHead>
                     <TableHead>{t("الإجمالي")}</TableHead>
@@ -120,7 +114,7 @@ export function OrdersPage() {
                   {data.data.length === 0 && (
                     <TableRow>
                       <TableCell
-                        colSpan={6}
+                        colSpan={7}
                         className="text-center text-muted-foreground"
                       >
                         {t("لا توجد طلبات")}
@@ -132,6 +126,7 @@ export function OrdersPage() {
                       <TableCell className="font-mono text-xs">
                         <span dir="ltr">{o.id.slice(0, 8)}…</span>
                       </TableCell>
+                      <TableCell><CustomerSummaryCell customer={o.customer} customerId={o.customerId} t={t} /></TableCell>
                       <TableCell>{o.source === "CUSTOM" ? t("مخصص") : t("كتالوج")}</TableCell>
                       <TableCell>
                         <Badge variant="secondary">
@@ -139,7 +134,7 @@ export function OrdersPage() {
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        {formatPrice(o.total ?? o.totalMinor, o.currency)}
+                        {formatPrice(o.total ?? o.totalMinor, o.currency, o.total != null ? "major" : "minor")}
                       </TableCell>
                       <TableCell className="text-sm text-muted-foreground">
                         {formatDate(o.createdAt)}

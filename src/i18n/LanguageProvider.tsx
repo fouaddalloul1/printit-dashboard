@@ -12,6 +12,17 @@ export type Language = "ar" | "en";
 
 /** Arabic source string → English. When language is "ar", t() returns the key as-is. */
 const translations: Record<string, string> = {
+  "اسم العميل": "Customer name",
+  "هاتف العميل": "Customer phone",
+  "بيانات حساب العميل غير متاحة.": "Customer account details unavailable.",
+  "غير متاح": "Unavailable",
+  "مستلم الشحنة وعنوانها": "Shipping recipient and address",
+  "تكلفة السطر التقديرية": "Estimated line cost",
+  "الحالة الجديدة": "New status",
+  "اختر الحالة": "Select status",
+  "حساب العميل": "Customer account",
+  "معرف حساب العميل": "Customer account ID",
+  "اسم العميل وبريده وهاتفه غير متاحة في استجابة الطلب الحالية.": "Customer name, email and phone are not included in the current order response.",
   "جميع حالات الطلبات ضمن الفترة المحددة": "All order statuses in the selected period",
   "تعذر تحميل بيانات الطلبات.": "Could not load order data.",
   // Brand / shell

@@ -1,3 +1,4 @@
+import { CustomerAccount } from "@/components/customer-account";
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import { SiteHeader } from "@/components/site-header";
@@ -95,6 +96,7 @@ export function RequestDetailPage() {
           </p>
         )}
 
+        <CustomerAccount customer={data.customer} customerId={data.customerId} t={t} />
         <div className="grid gap-4 md:grid-cols-2">
           <Card>
             <CardHeader>
