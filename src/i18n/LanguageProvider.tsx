@@ -12,6 +12,8 @@ export type Language = "ar" | "en";
 
 /** Arabic source string → English. When language is "ar", t() returns the key as-is. */
 const translations: Record<string, string> = {
+  "جميع حالات الطلبات ضمن الفترة المحددة": "All order statuses in the selected period",
+  "تعذر تحميل بيانات الطلبات.": "Could not load order data.",
   // Brand / shell
   "مرحباً بك في Print It": "Welcome to Print It",
   "إليك ملخص العمليات الإدارية وأداء متجرك.":

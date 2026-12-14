@@ -26,7 +26,9 @@ export const queryKeys = {
   users: (params?: { page?: number; role?: string }) =>
     ["admin-users", params?.page ?? 1, params?.role ?? "all"] as const,
 
-  /** Overview-page snapshots (latest 100 records of each kind). */
-  analytics: (kind: "products" | "orders" | "requests") =>
-    [`admin-${kind}`, "analytics"] as const,
+  /** Latest activity only: not a source of financial analytics. */
+  latest: (kind: "orders" | "requests", owner: string) =>
+    [`admin-${kind}`, "latest", owner] as const,
+  analyticsOverview: (owner: string, filters: { from: string; to: string; groupBy: string; lowStockThreshold: string }) =>
+    ["admin-analytics", owner, filters.from, filters.to, filters.groupBy, filters.lowStockThreshold] as const,
 } as const;

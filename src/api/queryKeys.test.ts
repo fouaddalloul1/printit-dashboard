@@ -10,8 +10,16 @@ describe("queryKeys", () => {
     expect(queryKeys.products({ page: 2 }).slice(0, 1)).toEqual([...queryKeys.productsAll]);
   });
 
-  it("analytics snapshots sit under the same prefix", () => {
-    expect(queryKeys.analytics("orders")[0]).toBe(queryKeys.ordersAll[0]);
+  it("latest activity sits under the same prefix", () => {
+    expect(queryKeys.latest("orders", "admin-a")[0]).toBe(queryKeys.ordersAll[0]);
+  });
+
+  it("analytics keys isolate accounts and applied filters", () => {
+    const filters = { from: "2026-12-01", to: "2026-12-10", groupBy: "day", lowStockThreshold: "5" };
+    const key = queryKeys.analyticsOverview("a", filters);
+    expect(key).not.toEqual(queryKeys.analyticsOverview("b", filters));
+    expect(key).not.toEqual(queryKeys.analyticsOverview("a", { ...filters, groupBy: "month" }));
+    expect(key).not.toEqual(queryKeys.analyticsOverview("a", { ...filters, lowStockThreshold: "0" }));
   });
 
   it("detail keys are per id", () => {
