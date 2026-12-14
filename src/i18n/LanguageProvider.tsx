@@ -337,6 +337,7 @@ const translations: Record<string, string> = {
   "سبب الرفض": "Rejection reason",
   "رفض": "Reject",
   "إصدار عرض سعر": "Create a quote",
+  "الكمية مطابقة لكمية طلب العميل. لتغييرها، اطلب من العميل تعديل الطلب وإعادة إرساله.": "Quantity matches the customer request. To change it, ask the customer to edit and resubmit the request.",
   "إصدار عرض السعر": "Issue quote",
   "سعر الوحدة (ل.س)": "Unit price (SYP)",
   "سعر الوحدة (قرش)": "Unit price (qirsh)",

@@ -280,7 +280,7 @@ export function RequestDetailPage() {
 
             <QuoteFormCard
               t={t}
-              defaultQuantity={data.quantity}
+              requestQuantity={data.quantity}
               pending={quoteMut.isPending}
               onSubmit={(body) => {
                 setActionError(null);
