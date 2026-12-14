@@ -1,3 +1,4 @@
+import { VariantCostEditor } from "./VariantCostEditor";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -54,6 +55,7 @@ export function ProductVariantsCard({
       material: "PLA",
       color: "",
       price: "",
+      unitCost: "",
       fulfillmentMode: "IN_STOCK",
       stockQuantity: "0",
       estimatedProductionDays: "5",
@@ -73,6 +75,7 @@ export function ProductVariantsCard({
           material: values.material,
           color: "",
           price: "",
+          unitCost: "",
           fulfillmentMode: values.fulfillmentMode,
           stockQuantity: "0",
           estimatedProductionDays: "5",
@@ -139,6 +142,7 @@ export function ProductVariantsCard({
                 </p>
               )}
             </div>
+            <div className="grid gap-2"><Label htmlFor="variant-cost">{t("سعر التكلفة للوحدة")}</Label><Input id="variant-cost" inputMode="decimal" dir="ltr" aria-invalid={!!form.formState.errors.unitCost} {...form.register("unitCost")} /><p className="text-xs text-muted-foreground">{t("اتركه فارغاً إذا كانت التكلفة غير معروفة")}</p>{form.formState.errors.unitCost && <p className="text-xs text-destructive" role="alert">{t(form.formState.errors.unitCost.message!)}</p>}</div>
             <div className="grid gap-2">
               <Label htmlFor="variant-mode">{t("وضع التوفر")}</Label>
               <select
@@ -213,6 +217,7 @@ export function ProductVariantsCard({
                   <th className="p-3 font-medium">{t("المادة")}</th>
                   <th className="p-3 font-medium">{t("اللون")}</th>
                   <th className="p-3 font-medium">{t("السعر")}</th>
+                  <th className="p-3 font-medium">{t("سعر التكلفة للوحدة")}</th>
                   <th className="p-3 font-medium">{t("الحالة")}</th>
                   <th className="p-3 font-medium">{t("الإجراءات")}</th>
                 </tr>
@@ -226,6 +231,7 @@ export function ProductVariantsCard({
                     <td className="p-3">{v.material}</td>
                     <td className="p-3">{v.color}</td>
                     <td className="p-3">{formatPrice(v.price)}</td>
+                    <td className="p-3"><VariantCostEditor variant={v} t={t} /></td>
                     <td className="p-3">
                       <Badge variant={v.isActive ? "default" : "secondary"}>
                         {v.isActive ? t("نشط") : t("معطّل")}
@@ -258,7 +264,7 @@ export function ProductVariantsCard({
                 {product.variants.length === 0 && (
                   <tr>
                     <td
-                      colSpan={6}
+                      colSpan={7}
                       className="p-8 text-center text-muted-foreground"
                     >
                       {t("لا توجد متغيرات بعد.")}

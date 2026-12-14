@@ -12,6 +12,22 @@ export type Language = "ar" | "en";
 
 /** Arabic source string → English. When language is "ar", t() returns the key as-is. */
 const translations: Record<string, string> = {
+  "اسم العميل": "Customer name",
+  "هاتف العميل": "Customer phone",
+  "بيانات حساب العميل غير متاحة.": "Customer account details unavailable.",
+  "غير متاح": "Unavailable",
+  "مستلم الشحنة وعنوانها": "Shipping recipient and address",
+  "تكلفة السطر التقديرية": "Estimated line cost",
+  "الحالة الجديدة": "New status",
+  "اختر الحالة": "Select status",
+  "سعر التكلفة للوحدة": "Unit cost",
+  "اتركه فارغاً إذا كانت التكلفة غير معروفة": "Leave blank if cost is unknown",
+  "تعديل التكلفة": "Edit cost",
+  "حساب العميل": "Customer account",
+  "معرف حساب العميل": "Customer account ID",
+  "اسم العميل وبريده وهاتفه غير متاحة في استجابة الطلب الحالية.": "Customer name, email and phone are not included in the current order response.",
+  "جميع حالات الطلبات ضمن الفترة المحددة": "All order statuses in the selected period",
+  "تعذر تحميل بيانات الطلبات.": "Could not load order data.",
   // Brand / shell
   "مرحباً بك في Print It": "Welcome to Print It",
   "إليك ملخص العمليات الإدارية وأداء متجرك.":
@@ -321,6 +337,7 @@ const translations: Record<string, string> = {
   "سبب الرفض": "Rejection reason",
   "رفض": "Reject",
   "إصدار عرض سعر": "Create a quote",
+  "الكمية مطابقة لكمية طلب العميل. لتغييرها، اطلب من العميل تعديل الطلب وإعادة إرساله.": "Quantity matches the customer request. To change it, ask the customer to edit and resubmit the request.",
   "إصدار عرض السعر": "Issue quote",
   "سعر الوحدة (ل.س)": "Unit price (SYP)",
   "سعر الوحدة (قرش)": "Unit price (qirsh)",

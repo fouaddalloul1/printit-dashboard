@@ -13,6 +13,7 @@ export function useCustomRequest(id: string | undefined) {
     queryKey: queryKeys.request(id ?? ""),
     queryFn: () => getCustomRequest(id!),
     enabled: !!id,
+    refetchInterval: 45_000,
   });
 }
 

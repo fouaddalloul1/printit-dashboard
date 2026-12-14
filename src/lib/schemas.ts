@@ -1,3 +1,4 @@
+import { validUnitCost } from "@/lib/unit-cost";
 import { z } from "zod";
 
 export const loginSchema = z.object({
@@ -30,6 +31,7 @@ export const variantSchema = z
       .trim()
       .min(1, "السعر مطلوب")
       .refine((v) => !Number.isNaN(Number(v)) && Number(v) >= 0, "سعر غير صالح"),
+    unitCost: z.string().refine(validUnitCost, "تكلفة غير صالحة").optional(),
     fulfillmentMode: z.enum(["IN_STOCK", "MADE_TO_ORDER"]),
     stockQuantity: z.string().optional(),
     estimatedProductionDays: z.string().optional(),

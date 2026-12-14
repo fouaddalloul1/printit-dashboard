@@ -1,30 +1,31 @@
-import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { quoteSchema, type QuoteFormValues } from "@/lib/schemas";
+import { buildQuoteInput, type QuoteFields } from "./quote-input";
+import { quoteSchema } from "@/lib/schemas";
 import type { CreateQuoteInput } from "@/types/api";
+
+const quoteFieldsSchema = quoteSchema.omit({ quantity: true });
 
 type Props = {
   t: (s: string) => string;
-  defaultQuantity?: number;
+  requestQuantity: number;
   pending: boolean;
   onSubmit: (body: CreateQuoteInput) => void;
 };
 
 export function QuoteFormCard({
   t,
-  defaultQuantity = 1,
+  requestQuantity,
   pending,
   onSubmit,
 }: Props) {
-  const form = useForm<QuoteFormValues>({
-    resolver: zodResolver(quoteSchema),
+  const form = useForm<QuoteFields>({
+    resolver: zodResolver(quoteFieldsSchema),
     defaultValues: {
-      quantity: defaultQuantity,
       material: "",
       unitPrice: "",
       estimatedProductionDays: 3,
@@ -34,23 +35,8 @@ export function QuoteFormCard({
     mode: "onSubmit",
   });
 
-  useEffect(() => {
-    if (defaultQuantity > 1) {
-      form.setValue("quantity", defaultQuantity);
-    }
-  }, [defaultQuantity, form]);
-
   const handle = form.handleSubmit((values) => {
-    onSubmit({
-      quantity: values.quantity,
-      material: values.material.trim(),
-      unitPrice: Number(values.unitPrice).toFixed(2),
-      estimatedProductionDays: values.estimatedProductionDays,
-      notes: values.notes || undefined,
-      estimatedCost: values.estimatedCost
-        ? Number(values.estimatedCost).toFixed(2)
-        : undefined,
-    });
+    onSubmit(buildQuoteInput(values, requestQuantity));
   });
 
   return (
@@ -70,13 +56,13 @@ export function QuoteFormCard({
               type="number"
               min={1}
               dir="ltr"
-              {...form.register("quantity", { valueAsNumber: true })}
+              value={requestQuantity}
+              readOnly
+              aria-describedby="quote-qty-help"
             />
-            {form.formState.errors.quantity && (
-              <p className="text-xs text-destructive" role="alert">
-                {t(form.formState.errors.quantity.message!)}
-              </p>
-            )}
+            <p id="quote-qty-help" className="text-xs text-muted-foreground">
+              {t("الكمية مطابقة لكمية طلب العميل. لتغييرها، اطلب من العميل تعديل الطلب وإعادة إرساله.")}
+            </p>
           </div>
           <div className="grid gap-2">
             <Label htmlFor="quote-material">{t("المادة")}</Label>

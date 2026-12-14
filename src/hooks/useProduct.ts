@@ -1,3 +1,4 @@
+import { normalizeUnitCost } from "@/lib/unit-cost";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
@@ -37,6 +38,7 @@ export function useProductMutations(id: string, t: (s: string) => string) {
         material: values.material.trim(),
         color: values.color.trim(),
         price: toPriceString(values.price),
+        unitCost: normalizeUnitCost(values.unitCost ?? ""),
         fulfillmentMode: values.fulfillmentMode,
         stockQuantity:
           values.fulfillmentMode === "IN_STOCK"

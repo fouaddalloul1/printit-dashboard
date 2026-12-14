@@ -1,3 +1,5 @@
+import { useRealtimeSession } from "@/features/realtime/session";
+import { useAuthStore } from "@/stores/auth-store";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -51,6 +53,14 @@ const queryClient = new QueryClient({
   },
 });
 
+// Private caches may not survive a logout or account/role change.
+useAuthStore.subscribe((state, previous) => {
+  if (previous.user && (state.user?.id !== previous.user.id || state.user?.role !== previous.user.role || !state.user?.isVerified)) {
+    queryClient.clear();
+  }
+});
+function RealtimeSession() { useRealtimeSession(); return null; }
+
 function PageFallback() {
   return (
     <div className="flex flex-1 flex-col gap-4 p-6">
@@ -65,6 +75,7 @@ export default function App() {
     <LanguageProvider>
       <ThemeProvider>
         <QueryClientProvider client={queryClient}>
+          <RealtimeSession />
           <BrowserRouter>
             <Suspense fallback={<PageFallback />}>
               <Routes>

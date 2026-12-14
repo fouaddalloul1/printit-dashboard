@@ -47,11 +47,7 @@ function normalizePagination(pagination?: Partial<Pagination>): Pagination {
   };
 }
 
-/**
- * The live backend only exposes `GET /orders` (the signed-in customer's own
- * orders). There is no `GET /admin/orders` endpoint yet, so we return an empty
- * list flagged as unsupported instead of showing a hard error on every screen.
- */
+/** Fetch the authorized admin list; API failures must not look like an empty store. */
 export async function listOrders(params?: {
   page?: number;
   limit?: number;
@@ -60,26 +56,14 @@ export async function listOrders(params?: {
   const page = Math.max(1, params?.page ?? 1);
   const limit = Math.min(100, Math.max(1, params?.limit ?? 20));
 
-  try {
-    const { data } = await api.get<AdminOrderList>("/admin/orders", {
-      params: { page, limit, ...(params?.status ? { status: params.status } : {}) },
-    });
-    return {
-      ...data,
-      data: (data.data ?? []).map(normalizeOrder),
-      pagination: normalizePagination(data.pagination),
-    };
-  } catch (error) {
-    const status = (error as { response?: { status?: number } })?.response?.status;
-    if (status === 404) {
-      return {
-        data: [],
-        pagination: { page, limit, total: 0 },
-        unsupported: true,
-      };
-    }
-    throw error;
-  }
+  const { data } = await api.get<AdminOrderList>("/admin/orders", {
+    params: { page, limit, ...(params?.status ? { status: params.status } : {}) },
+  });
+  return {
+    ...data,
+    data: (data.data ?? []).map(normalizeOrder),
+    pagination: normalizePagination(data.pagination),
+  };
 }
 
 export async function getOrder(id: string): Promise<Order> {

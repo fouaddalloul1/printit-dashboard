@@ -35,11 +35,15 @@ export interface Pagination {
 }
 
 export interface Address {
-  fullName: string;
+  recipientName?: string;
+  details?: string;
+  latitude?: number;
+  longitude?: number;
+  fullName?: string;
   phone: string;
   city: string;
   region?: string;
-  street: string;
+  street?: string;
   postalCode?: string;
   deliveryNotes?: string;
 }
@@ -68,7 +72,15 @@ export type CustomRequestStatus =
   | "QUOTED"
   | "REJECTED";
 
+export interface AdminCustomerSummary {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+}
+
 export interface CustomRequest {
+  customer?: AdminCustomerSummary | null;
   id: string;
   customerId: string;
   /** Real API: "BROKEN_PART" | "FROM_IMAGE" */
@@ -168,6 +180,7 @@ export interface OrderItem {
   lineTotal?: string;
   lineTotalMinor?: number;
   reviewed?: boolean;
+  estimatedCost?: string | null;
   fulfillmentMode?: string;
   fulfillmentModeSnapshot?: string;
   estimatedProductionDays?: number | null;
@@ -175,6 +188,7 @@ export interface OrderItem {
 }
 
 export interface Order {
+  customer?: AdminCustomerSummary | null;
   id: string;
   customerId: string;
   source?: string;
@@ -197,17 +211,10 @@ export interface Order {
 export interface AdminOrderList {
   data: Order[];
   pagination: Pagination;
-  /**
-   * The live backend does not expose /admin/orders yet. When true the list is
-   * empty because the endpoint is unavailable, not because there are no orders.
-   */
-  unsupported?: boolean;
 }
 
 export interface AdminOrderStatusInput {
-  status: OrderStatus;
-  carrier?: string;
-  trackingNumber?: string;
+  status: "IN_PROGRESS" | "READY_FOR_DELIVERY" | "SHIPPED" | "DELIVERED";
 }
 
 export interface Category {
