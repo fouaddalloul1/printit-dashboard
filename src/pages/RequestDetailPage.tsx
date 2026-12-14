@@ -1,3 +1,5 @@
+import { RequestChat } from "@/features/chat/RequestChat";
+import { resumeReviewEnabled } from "@/features/realtime/config";
 import { CustomerAccount } from "@/components/customer-account";
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router";
@@ -54,7 +56,7 @@ export function RequestDetailPage() {
     );
   }
 
-  if (error || !data) {
+  if (!data) {
     return (
       <>
         <SiteHeader title={t("تفاصيل الطلب")} />
@@ -89,6 +91,8 @@ export function RequestDetailPage() {
             {formatDate(data.createdAt)}
           </span>
         </div>
+
+        {error && <p role="alert" className="text-sm text-destructive">{t("تعذر تحميل الطلب.")} <button type="button" className="underline" onClick={() => void refetch()}>{t("إعادة المحاولة")}</button></p>}
 
         {actionError && (
           <p className="text-sm text-destructive" role="alert">
@@ -288,7 +292,7 @@ export function RequestDetailPage() {
           </div>
         )}
 
-        {data.status === "NEEDS_INFO" && (
+        {data.status === "NEEDS_INFO" && resumeReviewEnabled && (
           <Card>
             <CardHeader>
               <CardTitle className="text-base">{t("استئناف المراجعة")}</CardTitle>
@@ -303,6 +307,7 @@ export function RequestDetailPage() {
             </CardContent>
           </Card>
         )}
+        <RequestChat requestId={data.id} rejected={data.status === "REJECTED"} />
       </div>
     </>
   );

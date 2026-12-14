@@ -15,9 +15,16 @@ const USING_PROXY = !/^https?:\/\//i.test(API_BASE);
 const BACKEND_HOST =
   (import.meta.env.VITE_BACKEND_HOST as string | undefined)?.trim() ?? "";
 
+// Normalize absolute URLs emitted by the configured local/tunnel backend too.
+const PROXY_TARGET_HOST = (() => {
+  try { return new URL(import.meta.env.VITE_PROXY_TARGET || '').hostname }
+  catch { return '' }
+})()
+
 function isBackendHost(hostname: string): boolean {
   return (
     (BACKEND_HOST !== "" && hostname === BACKEND_HOST) ||
+    (PROXY_TARGET_HOST !== "" && hostname === PROXY_TARGET_HOST) ||
     hostname.endsWith(".onrender.com")
   );
 }
